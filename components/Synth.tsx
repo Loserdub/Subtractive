@@ -1295,6 +1295,7 @@ export const Synth: React.FC = () => {
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id as MobileTab)}
+            aria-pressed={activeTab === tab.id}
             className={`mobile-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
           >
             <span className="text-[11px] leading-none mb-0.5">{tab.icon}</span>

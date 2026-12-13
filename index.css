@@ -87,9 +87,10 @@ button:not(:disabled):hover { filter:brightness(.975); }
 .workspace-switch { display:flex; border:0; border-block:1px solid var(--panel-border); border-radius:0; background:transparent; gap:0; padding:0; }
 .workspace-switch button { flex:1; position:relative; padding:12px 10px 11px; border:0; background:transparent; color:var(--text-primary); font:500 12px/1.2 Inter,sans-serif; text-align:left; white-space:nowrap; }
 .workspace-switch button span { color:var(--text-secondary); font:11px "IBM Plex Mono",monospace; margin-right:6px; }
-.workspace-switch button[aria-pressed=true] { background:transparent; color:var(--ink); font-weight:650; }
-.workspace-switch button[aria-pressed=true]::after { content:""; position:absolute; height:2px; bottom:-1px; left:0; right:16px; background:var(--signal); }
-.workspace-switch button:hover:not([aria-pressed=true]) { background:#17181504; }
+.workspace-switch button[aria-pressed=true] { background:var(--signal); color:var(--ink); font-weight:650; }
+.workspace-switch button[aria-pressed=true] span { color:inherit; }
+.workspace-switch button:hover:not([aria-pressed=true]) { background:var(--btn-hover-bg); }
+.workspace-switch button[aria-pressed=true]:hover { background:color-mix(in srgb, var(--signal) 90%, var(--ink)); }
 .instrument-workspace { order:2; }
 .transport-bar { order:3; background:var(--section-bg)!important; border:1px solid var(--panel-border); border-radius:4px; gap:8px; padding:7px 10px; }
 .transport-bar button { min-height:26px; font-size:10px; }
@@ -161,7 +162,9 @@ button:not(:disabled):hover { filter:brightness(.975); }
 .wheel-slider-h { appearance:none; width:100%; height:20px; border:1px solid var(--panel-border); border-radius:2px; background:var(--waveform-bg); cursor:ns-resize; touch-action:none; }
 .wheel-slider-h::-webkit-slider-thumb { appearance:none; width:18px; height:16px; border:1px solid var(--ink); border-radius:1px; background:var(--signal); }
 .mobile-tab-btn { flex:1 0 52px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:44px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:var(--text-secondary); font:500 10px Inter,sans-serif; }
-.mobile-tab-btn.active { color:var(--ink); border-bottom-color:var(--signal); background:var(--signal-soft); }
+.mobile-tab-btn.active { color:var(--ink); border-bottom-color:var(--signal); background:var(--signal); font-weight:650; }
+.mobile-tab-btn:not(.active):hover { background:var(--btn-hover-bg); }
+.mobile-tab-btn.active:hover { background:color-mix(in srgb, var(--signal) 90%, var(--ink)); }
 .mobile-navigation { order:1; border:0!important; border-bottom:1px solid var(--section-border)!important; }
 .mobile-section-panel { position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; touch-action:pan-y; padding:5px 1px 24px; }
 .mobile-section-hidden { visibility:hidden; pointer-events:none; }
